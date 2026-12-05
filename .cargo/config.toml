@@ -1,0 +1,15 @@
+# Build environment for this machine's MSVC + Windows SDK installation.
+# (Per-user VS Build Tools at C:\Users\ratin\BT — no admin needed.)
+[build]
+# C: was full; keep all build artifacts on D:
+target-dir = "D:/musicapp-target"
+
+[target.x86_64-pc-windows-msvc]
+linker = "C:/Users/ratin/BT/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/link.exe"
+
+[env]
+CC = { value = "C:\\Users\\ratin\\BT\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe", force = true }
+CXX = { value = "C:\\Users\\ratin\\BT\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe", force = true }
+AR = { value = "C:\\Users\\ratin\\BT\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\lib.exe", force = true }
+LIB = { value = "C:\\Users\\ratin\\BT\\VC\\Tools\\MSVC\\14.44.35207\\lib\\x64;C:\\Program Files (x86)\\Windows Kits\\10\\Lib\\10.0.26100.0\\um\\x64;C:\\Program Files (x86)\\Windows Kits\\10\\Lib\\10.0.26100.0\\ucrt\\x64" }
+INCLUDE = { value = "C:\\Users\\ratin\\BT\\VC\\Tools\\MSVC\\14.44.35207\\include;C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\ucrt;C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\shared;C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\um" }

@@ -1,0 +1,334 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Luminous Fluent — light Mica canvas, strawberry accent, airy glass
+   The accent stays runtime-driven so adaptive album-art theming keeps
+   working; the default is Strawberry Magenta from DESIGN.md.
+------------------------------------------------------------------ */
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui,
+    -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* The ink scale is the light surface hierarchy. */
+  --color-ink-950: #faf8fe;
+  --color-ink-900: #ffffff;
+  --color-ink-850: #f8f8fc;
+  --color-ink-800: #f0f3f9;
+  --color-ink-700: #e9e7ed;
+  --color-ink-600: #e3e2e8;
+
+  /* The surface scale is foreground ink. */
+  --color-surface-100: #0b0c10;
+  --color-surface-90: #1a1b20;
+  --color-surface-70: #5c6275;
+  --color-surface-50: #697086;
+  --color-surface-35: #6b7288;
+  --color-surface-20: #e3e2e8;
+
+  --radius-xl2: 1.5rem;
+}
+
+:root,
+:root[data-theme="light"] {
+  /* Strawberry Magenta (#FF2D55). Adaptive theming replaces these at runtime. */
+  --accent-h: 349;
+  --accent-s: 100%;
+  --accent-l: 59%;
+  --accent: hsl(var(--accent-h) var(--accent-s) var(--accent-l));
+  --accent-soft: hsl(
+    var(--accent-h) var(--accent-s) var(--accent-l) / 0.12
+  );
+  --accent-faint: hsl(
+    var(--accent-h) var(--accent-s) var(--accent-l) / 0.06
+  );
+  --accent-glow: hsl(
+    var(--accent-h) var(--accent-s) var(--accent-l) / 0.36
+  );
+  --surface-hover: #f0f3f9;
+  --surface-line: rgb(11 12 16 / 0.075);
+  --surface-line-strong: rgb(11 12 16 / 0.12);
+
+  color-scheme: light;
+}
+
+/* Full dark theme: the same tokens, remapped — not an inversion filter. */
+:root[data-theme="dark"] {
+  --accent-h: 349;
+  --accent-s: 100%;
+  --accent-l: 62%;
+  --accent: hsl(var(--accent-h) var(--accent-s) var(--accent-l));
+  --accent-soft: hsl(
+    var(--accent-h) var(--accent-s) var(--accent-l) / 0.16
+  );
+  --accent-faint: hsl(
+    var(--accent-h) var(--accent-s) var(--accent-l) / 0.09
+  );
+  --accent-glow: hsl(
+    var(--accent-h) var(--accent-s) var(--accent-l) / 0.4
+  );
+  --surface-hover: #1d212b;
+  --surface-line: rgb(255 255 255 / 0.09);
+  --surface-line-strong: rgb(255 255 255 / 0.16);
+
+  --color-ink-950: #0b0c10;
+  --color-ink-900: #12141a;
+  --color-ink-850: #171a21;
+  --color-ink-800: #1d212b;
+  --color-ink-700: #262b37;
+  --color-ink-600: #313747;
+
+  --color-surface-100: #faf8fe;
+  --color-surface-90: #f2f0f6;
+  --color-surface-70: #c9cede;
+  --color-surface-50: #9aa1b5;
+  --color-surface-35: #7c8396;
+  --color-surface-20: #3a4052;
+
+  color-scheme: dark;
+}
+
+:root[data-theme="dark"] .app-ambient {
+  background:
+    radial-gradient(
+      1100px 560px at 8% -12%,
+      hsl(var(--accent-h) var(--accent-s) var(--accent-l) / 0.14),
+      transparent 62%
+    ),
+    radial-gradient(
+      900px 480px at 108% 108%,
+      rgb(46 91 255 / 0.1),
+      transparent 58%
+    ),
+    #0b0c10;
+}
+
+:root[data-theme="dark"] .glass {
+  background: rgb(18 20 26 / 0.72);
+  border: 1px solid rgb(255 255 255 / 0.09);
+  box-shadow:
+    0 8px 24px -4px rgb(0 0 0 / 0.5),
+    0 2px 6px -1px rgb(0 0 0 / 0.4);
+}
+
+:root[data-theme="dark"] .glass-soft {
+  background: rgb(18 20 26 / 0.58);
+  border: 1px solid var(--surface-line);
+}
+
+:root[data-theme="dark"] ::-webkit-scrollbar-thumb {
+  background: #3a4052;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+:root[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
+  background: #4d5468;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+:root[data-theme="dark"] .skeleton {
+  background: linear-gradient(90deg, #1d212b 25%, #262b37 50%, #1d212b 75%);
+  background-size: 400px 100%;
+}
+
+:root[data-theme="dark"] .volume-slider {
+  background: #313747;
+}
+
+:root[data-theme="dark"] .app-ambient .text-amber-300 {
+  color: #fcd34d;
+}
+:root[data-theme="dark"] .app-ambient .text-red-300 {
+  color: #fca5a5;
+}
+:root[data-theme="dark"] .app-ambient .text-emerald-300 {
+  color: #6ee7b7;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-ink-950);
+  color: var(--color-surface-90);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow: hidden;
+  user-select: none;
+}
+
+input,
+textarea {
+  user-select: text;
+}
+
+/* Ambient backdrop — porcelain canvas with a soft strawberry bloom. */
+.app-ambient {
+  background:
+    radial-gradient(
+      1100px 560px at 8% -12%,
+      hsl(var(--accent-h) var(--accent-s) var(--accent-l) / 0.08),
+      transparent 62%
+    ),
+    radial-gradient(
+      900px 480px at 108% 108%,
+      rgb(46 91 255 / 0.055),
+      transparent 58%
+    ),
+    var(--color-ink-950);
+  transition: background 600ms ease;
+}
+
+/* Tier 1/2 glass surfaces. */
+.glass {
+  background: rgb(255 255 255 / 0.72);
+  backdrop-filter: blur(28px) saturate(1.65);
+  -webkit-backdrop-filter: blur(28px) saturate(1.65);
+  border: 1px solid rgb(255 255 255 / 0.8);
+  box-shadow:
+    0 8px 24px -4px rgb(11 12 16 / 0.05),
+    0 2px 6px -1px rgb(11 12 16 / 0.03);
+}
+
+.glass-soft {
+  background: rgb(255 255 255 / 0.58);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  border: 1px solid var(--surface-line);
+}
+
+/* Scrollbars — slim and quiet against the porcelain canvas. */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: #d9d7e0;
+  border-radius: 8px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b9b7c4;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Hide scrollbars on horizontal snap rails without disabling scrolling. */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Utility: shimmer skeletons */
+@keyframes shimmer {
+  0% {
+    background-position: -400px 0;
+  }
+  100% {
+    background-position: 400px 0;
+  }
+}
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    #efedf3 25%,
+    #f7f6fa 50%,
+    #efedf3 75%
+  );
+  background-size: 400px 100%;
+  animation: shimmer 1.6s infinite linear;
+}
+
+/* Pressed/click feedback with no layout shift */
+.no-drag {
+  -webkit-user-drag: none;
+}
+
+/* Custom range inputs (volume, seek in future) */
+.volume-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: #e3e2e8;
+  outline: none;
+  cursor: pointer;
+}
+.volume-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid #fff;
+  box-shadow: 0 2px 6px rgb(11 12 16 / 0.22);
+  transition: transform 120ms ease;
+}
+.volume-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+}
+
+/* Focus visibility — keyboard users should always see where they are */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Text selection matches the accent */
+::selection {
+  background: var(--accent-soft);
+  color: var(--color-surface-90);
+}
+
+/* Windows 11-style thin floating panel for the mini window. */
+.mini-window {
+  border-radius: 22px;
+  overflow: hidden;
+}
+
+/* The original components were authored on a dark canvas. These two scoped
+   translations make their hairlines and hovers read correctly on porcelain. */
+.app-ambient [class*="border-white"] {
+  border-color: var(--surface-line);
+}
+.app-ambient [class*="hover:bg-white"]:hover,
+.app-ambient [class*="hover:bg-white/5"]:hover {
+  background-color: var(--surface-hover);
+}
+:root[data-theme="light"] .app-ambient .text-amber-300 {
+  color: #a16207;
+}
+:root[data-theme="light"] .app-ambient .text-red-300 {
+  color: #b91c1c;
+}
+:root[data-theme="light"] .app-ambient .text-emerald-300 {
+  color: #047857;
+}
+
+/* Respect the OS reduced-motion setting: kill decorative animation while
+   keeping every transition functionally instant. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
